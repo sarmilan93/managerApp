@@ -6,7 +6,7 @@ export const TaskForm = () => {
     const { dispatch } = useTaskContext();
 
     const handleAdd = () => {
-        if(name) {
+        if(name.trim()) {
             dispatch({
                 type: "ADD_TASK",
                 payload: {
@@ -21,8 +21,8 @@ export const TaskForm = () => {
     };
 
     return (
-        <div>
-            <input value={name} onChange={e => setName(e.target.value)} placeholder="Task Name" />
+        <div >
+            <input value={name} onChange={e => setName(e.target.value)} placeholder="Task Name" style={{ marginRight: "10px" }} />
             <button onClick={handleAdd}>Add</button>
         </div>
     );

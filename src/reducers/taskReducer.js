@@ -20,6 +20,9 @@ export const taskReducer = (state, action) => {
                 task.id === action.id ? { ...task, tags: task.tags.filter(t => t !== action.tag) } : task
             );
 
+        case "RESET_TASKS":
+            return []; 
+
         default:
             return state;
     }
